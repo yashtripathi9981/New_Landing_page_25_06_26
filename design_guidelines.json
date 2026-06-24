@@ -1,0 +1,131 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_and_earthy",
+  "tone": "Premium, editorial, warm, intelligent",
+  "colors": {
+    "primary": {
+      "50": "#FBF4F0",
+      "100": "#F6E4DA",
+      "200": "#ECC7B6",
+      "300": "#E0A488",
+      "400": "#D4815E",
+      "500": "#C8623F",
+      "600": "#B14E2F",
+      "700": "#8F3E27",
+      "800": "#6C2F20",
+      "900": "#4E2419"
+    },
+    "background": {
+      "cream_gradient": "bg-gradient-to-b from-[#F7F3EC] via-[#FAF7F1] to-[#F6F1E9]",
+      "glass": "bg-white/70 backdrop-blur-xl border border-white/40 shadow-sm",
+      "solid": "bg-[#FAF7F1]"
+    },
+    "text": {
+      "primary": "text-slate-900",
+      "secondary": "text-slate-600",
+      "accent": "text-transparent bg-clip-text bg-gradient-to-r from-[#C8623F] via-[#D4815E] to-[#E2926A]"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Fraunces, serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight text-slate-900 leading-[1.1]",
+      "h2": "text-4xl sm:text-5xl font-light tracking-tight text-slate-900 leading-snug",
+      "h3": "text-2xl sm:text-3xl font-medium tracking-tight text-slate-800",
+      "body": "text-base sm:text-lg text-slate-600 leading-relaxed",
+      "code": "text-sm font-mono text-slate-700 bg-slate-100 px-1 py-0.5 rounded"
+    }
+  },
+  "layout_and_spacing": {
+    "section_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-4 gap-6",
+    "features_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+  },
+  "motion_and_3d": {
+    "r3f_hero_scene": {
+      "description": "Premium animated terracotta-tinted glass dashboard floating in space with orbiting data nodes (KPI cards, chart fragments, query bubbles). Must feel alive.",
+      "lighting": "<ambientLight intensity={0.6} />, <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />, <Environment preset='studio' />",
+      "materials": "Use <meshPhysicalMaterial transmission={1} thickness={1} roughness={0.15} color='#C8623F' clearcoat={1} /> for a high-end Frosted Glass effect.",
+      "animation": "useFrame to slowly rotate the central data-core. Wrap elements in <Float speed={2} rotationIntensity={0.5} floatIntensity={1} /> for organic hovering."
+    },
+    "css_3d": {
+      "hover_tilt": "Use Framer Motion cards with useMotionValue, useTransform for rotateX, rotateY mapped to mouse position. Parent wrapper needs perspective: 1000px.",
+      "scroll_parallax": "Coded UI mocks that scale and reduce rotateX (e.g., from 15deg to 0deg) on scroll using Framer Motion's useScroll."
+    }
+  },
+  "sections": [
+    {
+      "name": "Header / Navigation",
+      "layout": "Sticky glass header (backdrop-blur-md bg-white/70 z-50), Fraunces logo, anchor links (Product, Features, Use cases, Pricing), Sign In + Start Free CTAs."
+    },
+    {
+      "name": "Hero",
+      "layout": "Two-column or dynamic overlap. Text: H1 'Beyond Generic AI. Your personal AI Agent for your private data.' Gradient sub: 'No SQL. No BI complexity. Just answers.' Primary CTA. Background/Side: `<Canvas>` rendering the WebGL 3D R3F scene."
+    },
+    {
+      "name": "Live AI Demo Strip",
+      "layout": "Browser mock window floating over background. Typewriter chat input -> SQL generation (JetBrains Mono) -> Recharts area chart animating in -> narrative text streams. Loops through 4 questions."
+    },
+    {
+      "name": "3-Step Flow",
+      "layout": "3 horizontal floating cards with Framer Motion CSS 3D. 1. Connect, 2. Ask, 3. Get Answer. Soft connecting lines (SVG) behind."
+    },
+    {
+      "name": "Features Grid",
+      "layout": "Bento grid (8 items) with CSS 3D hover tilt. Features: Upload data, Connect databases, NLP queries, Auto SQL, Smart charts, AI reports, Forecasting, Data joins. Glassmorphism cards."
+    },
+    {
+      "name": "Product Showcase",
+      "layout": "Alternating text + coded browser mocks (Chat workspace, SQL editor, AutoDash, AI Reports). Parallax scroll effect bringing mockups from a 3D tilted state into flat view."
+    },
+    {
+      "name": "Use Cases & BI Comparison",
+      "layout": "Use cases (Sales, Marketing, Finance, Ops) in vertical accordion or tabs. Below: Comparison Table vs traditional BI (Tableau/Power BI) emphasizing Asklytics speed."
+    },
+    {
+      "name": "Security & Privacy",
+      "layout": "Centered block with 3 columns (Encryption, RBAC, Private AI). Shield/lock icons. Tagline: 'Your data stays yours'."
+    },
+    {
+      "name": "Pricing",
+      "layout": "3 Cards (Free $0, Pro $29/mo, Team $99/mo). Monthly/Annual toggle. Pro card MOST POPULAR highlighted with terracotta border, shadow, and slight scale-up."
+    },
+    {
+      "name": "FAQ",
+      "layout": "Accordion (8 Q&As). Use existing shadcn/ui accordion."
+    },
+    {
+      "name": "Final CTA",
+      "layout": "Large block with cream-to-terracotta soft radial gradient background. 'Start analyzing your data in 30 seconds'."
+    },
+    {
+      "name": "Footer",
+      "layout": "Brand blurb + 4 link columns."
+    }
+  ],
+  "components": {
+    "buttons": {
+      "primary": "bg-[#C8623F] text-white hover:bg-[#B14E2F] rounded-full px-8 py-3 text-base font-medium shadow-[0_4px_14px_0_rgba(200,98,63,0.39)] transition-all transform hover:-translate-y-0.5",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:border-[#C8623F] hover:text-[#C8623F] rounded-full px-8 py-3 text-base font-medium transition-all shadow-sm"
+    },
+    "glass_card": "bg-white/60 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.04)] rounded-3xl"
+  },
+  "testing": {
+    "data_testid_convention": "kebab-case, role-based. Examples: hero-cta-start, nav-sign-in-button, pricing-pro-tier, faq-accordion-item-1"
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: npm install @react-three/fiber @react-three/drei three framer-motion lucide-react recharts clsx tailwind-merge",
+    "Replace /app/frontend/src/App.js (or your main routing file to Landing) entirely with the new landing page.",
+    "Implement the UI using React JSX (.js files), Tailwind CSS, Framer Motion, Recharts, and shadcn/ui primitives. DO NOT USE EXTERNAL IMAGES; build coded mocks of dashboards and use R3F.",
+    "Add fonts (Fraunces, Inter, JetBrains Mono) to index.html from Google Fonts.",
+    "Use standard Tailwind v3.4 utility classes, strictly adhering to the warm terracotta and cream palette.",
+    "Do NOT use Typescript, use standard Javascript (.js).",
+    "Create interactive coded mocks (mock charts, mock chat windows) instead of relying on image assets.",
+    "Follow 'Testing Attributes' guidelines strictly: all interactive elements MUST have a data-testid."
+  ]
+}
