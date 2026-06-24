@@ -1,0 +1,30 @@
+{
+  "summary": "Verified fix: 3D HeroScene (frosted-glass cube + orbiting KPI tiles + chart cards + rings + particles) now renders and animates on first load in a fresh browser context, including a 2nd tab opened in the same context. Removal of React.lazy/Suspense around HeroScene in Hero.jsx resolved the issue where only the static CSS SceneFallback was rendered.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Hero.jsx now does a synchronous import of HeroScene — this increases initial JS bundle size. That's an acceptable trade-off here because the scene IS the hero. If future bundle-size concerns arise, consider preloading the chunk via <link rel=\"modulepreload\"> rather than React.lazy, since lazy + Suspense fallback caused the original bug.",
+    "HeroScene.jsx imports Suspense but no longer uses it after the lazy removal upstream — minor dead import that can be cleaned up."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "test_credentials": "n/a — frontend-only verification, no auth involved",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 4 confirmed the 3D scene fix. Verification approach: (1) Cold-load production preview URL, wait 5s, assert document.querySelectorAll('canvas').length === 1 with non-zero w/h and WebGL2 context. (2) Capture screenshots at t=2s and t=5s — visually compared the orbit positions. The cube rotated between frames AND the 'ORDERS 12,840' orbiting tile slid into view on the right edge in the second frame but was not visible in the first, conclusively proving the orbit animation is active. NOTE: webgl readPixels() returns identical bytes between frames because @react-three/fiber uses preserveDrawingBuffer:false — the back-buffer is cleared post-composite. DO NOT rely on readPixels for r3f animation verification; use Playwright screenshots and compare visually or compare image hashes after enabling preserveDrawingBuffer.\n\nVerified test selectors (all present and clickable): canvas (1), [data-testid=hero-stat-0..3], [data-testid=ask-step-0..N], [data-testid=autodash-step-0..N], [data-testid=forms-step-0..N], [data-testid=pricing-toggle-monthly], [data-testid=pricing-toggle-annual]. Pricing annual toggle flips Pro tier to $23. FAQ accordion opens on click. No console JS/React errors. Second tab in same context also renders canvas (1113x820, WebGL2).",
+  "fix_verification_evidence": {
+    "canvas_count_t5s": 1,
+    "canvas_dimensions": "1113 x 820",
+    "webgl2_context": true,
+    "data_engine_attr": "three.js r169",
+    "second_tab_canvas": "present (same dims)",
+    "animation_active_via_screenshot_diff": "Confirmed — cube orientation and orbiting ORDERS tile position differ between t=2s and t=5s frames"
+  }
+}

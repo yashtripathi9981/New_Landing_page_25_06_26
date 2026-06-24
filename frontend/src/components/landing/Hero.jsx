@@ -1,20 +1,7 @@
-import React, { Suspense, lazy } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, ShieldCheck, Zap } from "lucide-react";
-
-const HeroScene = lazy(() => import("./HeroScene"));
-
-const SceneFallback = () => (
-  <div className="absolute inset-0 overflow-hidden" aria-hidden>
-    {/* Static analog of the 3D scene — visible during initial paint */}
-    <div className="absolute right-[6%] top-[18%] h-[420px] w-[420px] rounded-[2rem] bg-gradient-to-br from-brand-300 to-brand-500 opacity-90 blur-[2px] rotate-6 animate-float-slow" />
-    <div className="absolute right-[18%] top-[34%] h-[160px] w-[200px] rounded-2xl glass-strong shadow-glass animate-float" />
-    <div className="absolute right-[30%] top-[12%] h-[120px] w-[180px] rounded-2xl glass-strong shadow-glass animate-float-slow" />
-    {/* Orbit ring */}
-    <div className="absolute right-[-4%] top-[8%] h-[640px] w-[640px] rounded-full border border-brand-300/40 rotate-12" />
-    <div className="absolute right-[2%] top-[14%] h-[520px] w-[520px] rounded-full border border-brand-400/30 -rotate-6" />
-  </div>
-);
+import HeroScene from "./HeroScene";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -30,9 +17,7 @@ export const Hero = () => {
     <section id="top" className="relative pt-32 sm:pt-36 pb-20 sm:pb-28">
       {/* 3D scene - positioned right half on desktop */}
       <div className="absolute right-0 top-0 h-[760px] sm:h-[820px] w-full lg:w-[58%] pointer-events-none">
-        <Suspense fallback={<SceneFallback />}>
-          <HeroScene />
-        </Suspense>
+        <HeroScene />
       </div>
       {/* fade overlay on left to keep headline readable */}
       <div className="absolute inset-y-0 left-0 w-full lg:w-[60%] bg-gradient-to-r from-cream-100 via-cream-100/80 to-transparent pointer-events-none -z-0 lg:hidden" />
