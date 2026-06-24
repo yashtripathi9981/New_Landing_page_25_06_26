@@ -38,7 +38,7 @@ export const Comparison = () => {
           className="rounded-3xl glass-strong shadow-float overflow-hidden"
           data-testid="comparison-table"
         >
-          <div className="grid grid-cols-3 border-b border-brand-100/60 bg-gradient-to-r from-cream-50 to-brand-50/30">
+          <div className="hidden sm:grid grid-cols-3 border-b border-brand-100/60 bg-gradient-to-r from-cream-50 to-brand-50/30">
             <div className="px-5 sm:px-6 py-5 text-[12px] uppercase tracking-[0.18em] text-slate-500 font-medium">
               Feature
             </div>
@@ -56,19 +56,23 @@ export const Comparison = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
-              className={`grid grid-cols-3 items-center ${i !== ROWS.length - 1 ? "border-b border-brand-100/40" : ""}`}
+              className={`grid grid-cols-1 sm:grid-cols-3 items-start sm:items-center ${i !== ROWS.length - 1 ? "border-b border-brand-100/40" : ""}`}
             >
-              <div className="px-5 sm:px-6 py-5 text-[14.5px] font-medium text-slate-800">{row.f}</div>
-              <div className="px-5 sm:px-6 py-5 flex items-center gap-2 text-[14.5px] text-slate-900">
+              <div className="px-5 sm:px-6 pt-5 pb-2 sm:py-5 text-[14.5px] font-medium text-slate-800">
+                {row.f}
+              </div>
+              <div className="px-5 sm:px-6 py-2 sm:py-5 flex items-center gap-2 text-[14.5px] text-slate-900">
                 <span className="h-5 w-5 rounded-full bg-brand-500/15 flex items-center justify-center shrink-0">
                   <Check className="h-3 w-3 text-brand-700" />
                 </span>
+                <span className="sm:hidden text-[10px] uppercase tracking-wider text-brand-700 mr-1">Asklytics:</span>
                 {row.a}
               </div>
-              <div className="px-5 sm:px-6 py-5 flex items-center gap-2 text-[14.5px] text-slate-500">
+              <div className="px-5 sm:px-6 pt-2 pb-5 sm:py-5 flex items-center gap-2 text-[14.5px] text-slate-500">
                 <span className="h-5 w-5 rounded-full bg-slate-200/70 flex items-center justify-center shrink-0">
                   <X className="h-3 w-3 text-slate-500" />
                 </span>
+                <span className="sm:hidden text-[10px] uppercase tracking-wider text-slate-500 mr-1">Traditional:</span>
                 {row.t}
               </div>
             </motion.div>

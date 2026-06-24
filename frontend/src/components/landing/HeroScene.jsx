@@ -182,7 +182,6 @@ const Particles = () => {
 const Scene = () => {
   return (
     <>
-      <color attach="background" args={["#00000000"]} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[5, 5, 5]} intensity={1.1} color="#FFE5D2" />
       <directionalLight position={[-4, -2, -3]} intensity={0.5} color="#FBF4F0" />
