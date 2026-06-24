@@ -17,13 +17,21 @@ visualization styles, all sections.
 ## What's been implemented (2026-12)
 - [x] Replaced `/app/frontend/src/App.js` to render single `/` Landing route
 - [x] Landing composed of 13 sections in order:
-      Nav, Hero (r3f), LiveDemo, ThreeStepFlow, FeatureGrid, Showcase (4 alternating mocks),
+      Nav, Hero (r3f, lazy-loaded), LiveDemo, ThreeStepFlow, FeatureGrid,
+      **AskYourDataFlow (NEW · 4-step NLQ chat walkthrough)**,
+      **AutoDashFlow (NEW · 4-step AI dashboard wizard)**,
+      **SmartFormsFlow (NEW · Build→Collect→Dashboard→Alerts)**,
       UseCases (tabbed), Comparison (table vs traditional BI), Security, Pricing
       (monthly/annual toggle, 4 plans), HomeFaq (shadcn accordion), FinalCTA, Footer
 - [x] Brand tokens: terracotta family (`brand-50..900`), cream backdrop, Fraunces + Inter + JetBrains Mono fonts
 - [x] WebGL hero: orbiting tiles, frosted glass core, particles, rings (right-positioned on lg+)
-- [x] CSS 3D: scroll-driven perspective on showcase mocks, hover tilt on feature cards
+- [x] Hero quick-stats strip with 4 metric cards (2.4s / 14+ / 9 / 100%)
+- [x] **Perf**: HeroScene code-split via React.lazy + Suspense w/ CSS fallback;
+       removed drei `<Environment>` HDR; particles 120→60; MeshTransmission samples 4→2
+- [x] Each flow section auto-cycles its 4 steps every ~3.5s; clicking a step pauses the cycle
+- [x] CSS 3D: scroll-driven perspective on flow mocks, hover tilt on feature cards
 - [x] All interactive elements have `data-testid` (kebab-case)
+- [x] Testing agent passed 100% across 3 iterations
 
 ## User Personas
 - Founder/PM asking ad-hoc questions of company data
