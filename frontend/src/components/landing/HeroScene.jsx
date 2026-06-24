@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, Suspense } from "react";
+import React, { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, RoundedBox, Text, MeshTransmissionMaterial } from "@react-three/drei";
 import * as THREE from "three";
@@ -156,7 +156,7 @@ const Particles = () => {
   const positions = useMemo(() => {
     const arr = new Float32Array(60 * 3);
     for (let i = 0; i < 60; i++) {
-      const r = 3 + Math.random() * 2.5;
+      const r = 2.4 + Math.random() * 1.6;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -187,22 +187,22 @@ const Scene = () => {
       <directionalLight position={[-4, -2, -3]} intensity={0.55} color="#FBF4F0" />
       <pointLight position={[0, 0, 2]} intensity={0.9} color="#E0A488" />
 
-      <group scale={0.9}>
+      <group scale={0.85} position={[0, 0, 0]}>
         <Core />
-        <Ring radius={2.4} color="#C8623F" />
-        <Ring radius={3.0} color="#D4815E" />
+        <Ring radius={1.8} color="#C8623F" />
+        <Ring radius={2.3} color="#D4815E" />
         <Particles />
 
-        <Orbit radius={3.0} speed={0.3} offset={0} y={0.4}>
+        <Orbit radius={1.9} speed={0.3} offset={0} y={0.4}>
           <Tile label="REVENUE" value="$248K" accent="#C8623F" />
         </Orbit>
-        <Orbit radius={3.2} speed={0.35} offset={Math.PI * 0.8} y={-0.3}>
+        <Orbit radius={2.1} speed={0.35} offset={Math.PI * 0.8} y={-0.3}>
           <ChartCard accent="#B14E2F" />
         </Orbit>
-        <Orbit radius={2.9} speed={0.28} offset={Math.PI * 1.4} y={0.1}>
+        <Orbit radius={1.8} speed={0.28} offset={Math.PI * 1.4} y={0.1}>
           <Tile label="ORDERS" value="12,840" accent="#8F3E27" w={1.05} />
         </Orbit>
-        <Orbit radius={3.6} speed={0.22} offset={Math.PI * 0.4} y={0.6}>
+        <Orbit radius={2.4} speed={0.22} offset={Math.PI * 0.4} y={0.6}>
           <QueryBubble />
         </Orbit>
       </group>

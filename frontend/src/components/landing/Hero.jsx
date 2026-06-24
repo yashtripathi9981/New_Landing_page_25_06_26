@@ -15,8 +15,16 @@ const fadeUp = {
 export const Hero = () => {
   return (
     <section id="top" className="relative pt-32 sm:pt-36 pb-20 sm:pb-28">
-      {/* 3D scene - positioned right half on desktop */}
-      <div className="absolute right-0 top-0 h-[760px] sm:h-[820px] w-full lg:w-[58%] pointer-events-none">
+      {/* 3D scene - confined to the right column on desktop, full width on mobile (with reduced height) */}
+      <div
+        className="absolute right-0 top-0 h-[640px] sm:h-[760px] lg:h-[820px] w-full lg:w-[52%] pointer-events-none overflow-hidden"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 14%, black 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 14%, black 100%)",
+        }}
+      >
         <HeroScene />
       </div>
       {/* fade overlay on left to keep headline readable */}
