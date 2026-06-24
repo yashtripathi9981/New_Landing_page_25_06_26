@@ -1,0 +1,50 @@
+{
+  "summary": "Verified pause-on-click behavior on all three deep-feature flow sections (AskYourData, AutoDash, SmartForms) on the Asklytics landing page. Smoke-tested untouched sections (hero stats, pricing toggle, FAQ, comparison, footer). Mobile (375x812) re-verified.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "AskYourDataFlow's useAutoCycle returns [i, setManual, paused] while AutoDashFlow and SmartFormsFlow's useAutoCycle returns only [i, setManual] (paused dropped). Inconsistent — minor code-quality nit; not a functional bug because those two sections don't render a 'paused' status label.",
+    "Each of the three flow components defines its own near-identical useAutoCycle hook, StepRail, and FrameHeader. DRY: consider extracting to /components/landing/flowKit.jsx and reusing."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "test_credentials": "n/a — testing was UI/frontend-only and no auth required",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 3 confirmed the pause-on-click fix for the three flow sections. After clicking any rail entry, the auto-cycle stops permanently for that page-load (no auto-resume) and AskYourData's helper text correctly switches to 'Paused · click a step to switch' with a grey dot. AutoDash/SmartForms pause correctly too but they don't display a helper text label (only AskYourData does — that was per spec). Mobile (375x812) behavior is also correct. No console errors. All previously-tested smoke areas (4 hero-stat cards, pricing $29↔$23 toggle, FAQ accordion, comparison table, footer) still render.",
+  "test_results_detail": {
+    "ask_your_data": {
+      "helper_text_before_click": "'Auto-cycling · click a step to pause' visible (PASS)",
+      "after_click_step_2": "Step 2 active immediately, streaming SQL screen visible, helper text changed to 'Paused · click a step to switch' (PASS)",
+      "after_6.5s_wait": "Step 2 still active, streaming SQL screen still visible, 'Paused' helper still present (PASS — cycle paused)"
+    },
+    "autodash": {
+      "after_click_step_3": "Step 3 active, Generated dashboard ('Sales — Q3 Dashboard') visible (PASS)",
+      "after_6.5s_wait": "Step 3 still active, Generated dashboard still visible (PASS)"
+    },
+    "smart_forms": {
+      "after_click_step_3": "Step 3 active immediately (Alerts screen transitions in via AnimatePresence — settled after ~400ms)",
+      "after_6.5s_wait": "Step 3 still active, 'Active alert rules' visible (PASS)"
+    },
+    "smoke_tests": {
+      "hero_stat_cards": "4 cards detected (PASS)",
+      "pricing_toggle": "Annual toggle works, Pro shows $23/month billed annually (PASS)",
+      "faq_accordion": "Clicks open/close as expected (PASS)",
+      "comparison_table": "Renders (PASS)",
+      "footer": "Visible (PASS)",
+      "console_errors": "0 (PASS)"
+    },
+    "mobile_375x812": {
+      "three_flows_stack": "All three flow sections stack and render (PASS)",
+      "pause_on_tap": "AskYourData step 2 tap pauses cycle for >6.5s, 'Paused' helper visible (PASS)",
+      "console_errors": "0 (PASS)"
+    }
+  }
+}

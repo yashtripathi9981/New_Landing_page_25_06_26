@@ -29,11 +29,17 @@ const STEPS = [
 
 const useAutoCycle = (n, ms = 3000) => {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
+    if (paused) return;
     const id = setInterval(() => setI((p) => (p + 1) % n), ms);
     return () => clearInterval(id);
-  }, [n, ms]);
-  return [i, setI];
+  }, [n, ms, paused]);
+  const setManual = (next) => {
+    setPaused(true);
+    setI(next);
+  };
+  return [i, setManual, paused];
 };
 
 const FrameHeader = ({ title }) => (
@@ -276,7 +282,7 @@ const AnswerCard = () => (
 const CARDS = [SourcePicker, AskInput, Streaming, AnswerCard];
 
 export const AskYourDataFlow = () => {
-  const [step, setStep] = useAutoCycle(STEPS.length, 3400);
+  const [step, setStep, paused] = useAutoCycle(STEPS.length, 3400);
   const Card = CARDS[step];
   return (
     <section className="relative py-24 sm:py-32" data-testid="flow-ask-your-data">
@@ -308,8 +314,8 @@ export const AskYourDataFlow = () => {
               testIdPrefix="ask"
             />
             <div className="mt-6 flex items-center gap-2 text-[12px] text-slate-500">
-              <span className="dot bg-emerald-500 animate-pulse-dot" />
-              Auto-cycling · click a step to pause
+              <span className={`dot ${paused ? "bg-slate-400" : "bg-emerald-500 animate-pulse-dot"}`} />
+              {paused ? "Paused · click a step to switch" : "Auto-cycling · click a step to pause"}
             </div>
           </div>
 

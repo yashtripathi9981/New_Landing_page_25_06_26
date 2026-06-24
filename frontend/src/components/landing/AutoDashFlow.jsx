@@ -38,11 +38,17 @@ const STEPS = [
 
 const useAutoCycle = (n, ms = 3400) => {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
+    if (paused) return;
     const id = setInterval(() => setI((p) => (p + 1) % n), ms);
     return () => clearInterval(id);
-  }, [n, ms]);
-  return [i, setI];
+  }, [n, ms, paused]);
+  const setManual = (next) => {
+    setPaused(true);
+    setI(next);
+  };
+  return [i, setManual];
 };
 
 const FrameHeader = ({ title, right }) => (
