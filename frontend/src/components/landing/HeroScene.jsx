@@ -1,6 +1,6 @@
 import React, { useRef, useMemo, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Environment, RoundedBox, Text, MeshTransmissionMaterial } from "@react-three/drei";
+import { Float, RoundedBox, Text, MeshTransmissionMaterial } from "@react-three/drei";
 import * as THREE from "three";
 
 /**
@@ -22,17 +22,17 @@ const Core = () => {
         <RoundedBox args={[1.6, 1.6, 1.6]} radius={0.22} smoothness={6}>
           <MeshTransmissionMaterial
             backside
-            samples={4}
-            thickness={1.2}
-            chromaticAberration={0.06}
-            anisotropy={0.4}
-            distortion={0.2}
-            distortionScale={0.4}
-            temporalDistortion={0.1}
-            roughness={0.12}
-            ior={1.45}
+            samples={2}
+            thickness={1.0}
+            chromaticAberration={0.05}
+            anisotropy={0.3}
+            distortion={0.18}
+            distortionScale={0.35}
+            temporalDistortion={0.08}
+            roughness={0.18}
+            ior={1.4}
             color="#E0A488"
-            attenuationDistance={1.6}
+            attenuationDistance={1.4}
             attenuationColor="#C8623F"
           />
         </RoundedBox>
@@ -154,8 +154,8 @@ const Ring = ({ radius = 2.6, color = "#C8623F" }) => {
 
 const Particles = () => {
   const positions = useMemo(() => {
-    const arr = new Float32Array(120 * 3);
-    for (let i = 0; i < 120; i++) {
+    const arr = new Float32Array(60 * 3);
+    for (let i = 0; i < 60; i++) {
       const r = 3 + Math.random() * 2.5;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
@@ -182,14 +182,10 @@ const Particles = () => {
 const Scene = () => {
   return (
     <>
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[5, 5, 5]} intensity={1.1} color="#FFE5D2" />
-      <directionalLight position={[-4, -2, -3]} intensity={0.5} color="#FBF4F0" />
-      <pointLight position={[0, 0, 2]} intensity={0.8} color="#E0A488" />
-
-      <Suspense fallback={null}>
-        <Environment preset="apartment" />
-      </Suspense>
+      <ambientLight intensity={0.85} />
+      <directionalLight position={[5, 5, 5]} intensity={1.2} color="#FFE5D2" />
+      <directionalLight position={[-4, -2, -3]} intensity={0.55} color="#FBF4F0" />
+      <pointLight position={[0, 0, 2]} intensity={0.9} color="#E0A488" />
 
       <group scale={0.9}>
         <Core />

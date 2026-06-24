@@ -5,7 +5,9 @@ import Hero from "../components/landing/Hero";
 import LiveDemo from "../components/landing/LiveDemo";
 import ThreeStepFlow from "../components/landing/ThreeStepFlow";
 import FeatureGrid from "../components/landing/FeatureGrid";
-import Showcase from "../components/landing/Showcase";
+import AskYourDataFlow from "../components/landing/AskYourDataFlow";
+import AutoDashFlow from "../components/landing/AutoDashFlow";
+import SmartFormsFlow from "../components/landing/SmartFormsFlow";
 import UseCases from "../components/landing/UseCases";
 import Comparison from "../components/landing/Comparison";
 import Security from "../components/landing/Security";
@@ -24,7 +26,10 @@ const Landing = () => {
         <LiveDemo />
         <ThreeStepFlow />
         <FeatureGrid />
-        <Showcase />
+        {/* Deep, 3D walkthroughs of the 3 flagship features */}
+        <AskYourDataFlow />
+        <AutoDashFlow />
+        <SmartFormsFlow />
         <UseCases />
         <Comparison />
         <Security />
