@@ -27,7 +27,7 @@ const cols = [
 export const Footer = () => {
   return (
     <footer className="relative pt-20 pb-12">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2.5 mb-4">

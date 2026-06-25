@@ -64,7 +64,7 @@ export const Pricing = () => {
   const [annual, setAnnual] = useState(true);
   return (
     <section id="pricing" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
             <div className="h-px w-8 bg-brand-300" />

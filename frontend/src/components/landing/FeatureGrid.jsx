@@ -60,7 +60,7 @@ const Tilt = ({ children, idx }) => {
 export const FeatureGrid = () => {
   return (
     <section id="features" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-14">
           <div>
             <div className="inline-flex items-center gap-2 mb-4">

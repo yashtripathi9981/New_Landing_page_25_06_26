@@ -360,7 +360,7 @@ export const AutoDashFlow = () => {
 
   return (
     <section className="relative py-24 sm:py-32" data-testid="flow-autodash">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="flex items-end justify-between gap-6 mb-12 flex-wrap">
           <div>
             <div className="inline-flex items-center gap-2 mb-3">

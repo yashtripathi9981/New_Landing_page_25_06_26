@@ -30,7 +30,7 @@ export const Hero = () => {
       {/* fade overlay on left to keep headline readable */}
       <div className="absolute inset-y-0 left-0 w-full lg:w-[60%] bg-gradient-to-r from-cream-100 via-cream-100/80 to-transparent pointer-events-none -z-0 lg:hidden" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="max-w-3xl">
           <motion.div
             variants={fadeUp}
@@ -186,7 +186,7 @@ export const Hero = () => {
       <div className="h-[280px] sm:h-[340px] lg:h-[120px]" />
 
       {/* Quick-stats strip */}
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8 mt-2 mb-10">
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-8 mt-2 mb-10">
         <div className="rounded-3xl glass-strong shadow-glass p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-2">
           {[
             { v: "2.4s", l: "Avg. answer time" },
@@ -209,7 +209,7 @@ export const Hero = () => {
       </div>
 
       {/* Trust strip */}
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8 mt-2">
+      <div className="relative mx-auto max-w-[1440px] px-6 lg:px-8 mt-2">
         <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500 mb-5">
           Connects with the data tools you already use
         </div>

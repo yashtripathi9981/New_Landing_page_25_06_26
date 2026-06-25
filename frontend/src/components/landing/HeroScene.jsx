@@ -1,6 +1,6 @@
 import React, { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, RoundedBox, Text, MeshTransmissionMaterial } from "@react-three/drei";
+import { Float, RoundedBox, Text } from "@react-three/drei";
 import * as THREE from "three";
 
 /**
@@ -19,29 +19,26 @@ const Core = () => {
   return (
     <group ref={ref}>
       <Float speed={1.2} rotationIntensity={0.25} floatIntensity={0.6}>
-        <RoundedBox args={[1.6, 1.6, 1.6]} radius={0.22} smoothness={6}>
-          <MeshTransmissionMaterial
-            backside
-            samples={2}
-            thickness={1.0}
-            chromaticAberration={0.05}
-            anisotropy={0.3}
-            distortion={0.18}
-            distortionScale={0.35}
-            temporalDistortion={0.08}
-            roughness={0.18}
-            ior={1.4}
-            color="#E0A488"
-            attenuationDistance={1.4}
-            attenuationColor="#C8623F"
+        <RoundedBox args={[1.6, 1.6, 1.6]} radius={0.22} smoothness={4}>
+          <meshPhysicalMaterial
+            color="#C8623F"
+            metalness={0.15}
+            roughness={0.35}
+            clearcoat={1}
+            clearcoatRoughness={0.18}
+            transmission={0}
+            sheen={0.5}
+            sheenColor="#E0A488"
+            emissive="#4E2419"
+            emissiveIntensity={0.04}
           />
         </RoundedBox>
       </Float>
 
       {/* glow halo */}
       <mesh position={[0, 0, -0.4]}>
-        <sphereGeometry args={[1.6, 32, 32]} />
-        <meshBasicMaterial color="#F6E4DA" transparent opacity={0.15} />
+        <sphereGeometry args={[1.7, 24, 24]} />
+        <meshBasicMaterial color="#F6E4DA" transparent opacity={0.18} />
       </mesh>
     </group>
   );
@@ -154,9 +151,9 @@ const Ring = ({ radius = 2.6, color = "#C8623F" }) => {
 
 const Particles = () => {
   const positions = useMemo(() => {
-    const arr = new Float32Array(60 * 3);
-    for (let i = 0; i < 60; i++) {
-      const r = 2.4 + Math.random() * 1.6;
+    const arr = new Float32Array(28 * 3);
+    for (let i = 0; i < 28; i++) {
+      const r = 2.4 + Math.random() * 1.4;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -187,22 +184,22 @@ const Scene = () => {
       <directionalLight position={[-4, -2, -3]} intensity={0.55} color="#FBF4F0" />
       <pointLight position={[0, 0, 2]} intensity={0.9} color="#E0A488" />
 
-      <group scale={0.85} position={[0, 0, 0]}>
+      <group scale={0.78} position={[-0.3, 0, 0]}>
         <Core />
         <Ring radius={1.8} color="#C8623F" />
         <Ring radius={2.3} color="#D4815E" />
         <Particles />
 
-        <Orbit radius={1.9} speed={0.3} offset={0} y={0.4}>
+        <Orbit radius={1.7} speed={0.3} offset={0} y={0.4}>
           <Tile label="REVENUE" value="$248K" accent="#C8623F" />
         </Orbit>
-        <Orbit radius={2.1} speed={0.35} offset={Math.PI * 0.8} y={-0.3}>
+        <Orbit radius={1.9} speed={0.35} offset={Math.PI * 0.8} y={-0.3}>
           <ChartCard accent="#B14E2F" />
         </Orbit>
-        <Orbit radius={1.8} speed={0.28} offset={Math.PI * 1.4} y={0.1}>
+        <Orbit radius={1.7} speed={0.28} offset={Math.PI * 1.4} y={0.1}>
           <Tile label="ORDERS" value="12,840" accent="#8F3E27" w={1.05} />
         </Orbit>
-        <Orbit radius={2.4} speed={0.22} offset={Math.PI * 0.4} y={0.6}>
+        <Orbit radius={2.2} speed={0.22} offset={Math.PI * 0.4} y={0.6}>
           <QueryBubble />
         </Orbit>
       </group>
@@ -214,9 +211,10 @@ const HeroScene = () => {
   return (
     <div className="absolute inset-0" aria-hidden>
       <Canvas
-        camera={{ position: [0, 0.4, 6], fov: 42 }}
-        dpr={[1, 1.6]}
+        camera={{ position: [0, 0.3, 6.5], fov: 40 }}
+        dpr={[1, 1.3]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        performance={{ min: 0.5 }}
       >
         <Scene />
       </Canvas>

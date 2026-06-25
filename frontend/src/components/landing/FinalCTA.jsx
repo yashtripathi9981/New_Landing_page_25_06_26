@@ -5,7 +5,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 export const FinalCTA = () => {
   return (
     <section id="cta" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

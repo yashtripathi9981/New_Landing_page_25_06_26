@@ -123,7 +123,7 @@ const SceneChart = ({ scene }) => {
           <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
           <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
           <Tooltip cursor={{ fill: "rgba(200,98,63,0.06)" }} contentStyle={{ borderRadius: 12, border: "1px solid #ECC7B6", fontSize: 12 }} />
-          <Bar dataKey="value" fill="url(#barG)" radius={[8, 8, 0, 0]} animationDuration={900} />
+          <Bar dataKey="value" fill="url(#barG)" radius={[8, 8, 0, 0]} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     );
@@ -142,7 +142,7 @@ const SceneChart = ({ scene }) => {
           <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
           <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
           <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #ECC7B6", fontSize: 12 }} />
-          <Area type="monotone" dataKey="value" stroke="#C8623F" strokeWidth={2.4} fill="url(#areaG)" animationDuration={900} />
+          <Area type="monotone" dataKey="value" stroke="#C8623F" strokeWidth={2.4} fill="url(#areaG)" isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
     );
@@ -154,7 +154,7 @@ const SceneChart = ({ scene }) => {
         <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
         <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
         <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #ECC7B6", fontSize: 12 }} />
-        <Line type="monotone" dataKey="value" stroke="#C8623F" strokeWidth={2.6} dot={{ r: 3, fill: "#C8623F" }} animationDuration={900} />
+        <Line type="monotone" dataKey="value" stroke="#C8623F" strokeWidth={2.6} dot={{ r: 3, fill: "#C8623F" }} isAnimationActive={false} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -183,7 +183,7 @@ export const LiveDemo = () => {
 
   return (
     <section id="product" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-8">
         <div className="flex items-center gap-2 mb-4">
           <div className="h-px w-8 bg-brand-300" />
           <span className="text-[11px] tracking-[0.2em] uppercase text-brand-700 font-medium">
